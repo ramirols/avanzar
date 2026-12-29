@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-display: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-blue: #0752a5;
+  --color-brand-blue-dark: #053e7e;
+  --color-brand-magenta: #e90066;
+  --color-brand-magenta-text: #c20055;
+  --color-brand-yellow: #ffd400;
+  --color-brand-teal: #00aea5;
+  --color-brand-teal-text: #007a74;
+  --color-brand-violet: #70158f;
+
+  --color-cream: #fffbf5;
+  --color-cream-soft: #f7f1e7;
+  --color-ink: #193347;
+  --color-ink-muted: #52616b;
+  --color-border-warm: #e6dfd3;
+
+  --color-pastel-blue: #eef5fc;
+  --color-pastel-teal: #ebf9f8;
+  --color-pastel-magenta: #fdf0f6;
+  --color-pastel-yellow: #fff8db;
+  --color-pastel-violet: #f6effa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-blue);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background-color: #ffd40055;
+    color: var(--color-ink);
+  }
+}
+
+/* Trazo editorial sutil bajo palabras clave */
+.editorial-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.06em;
+  height: 0.34em;
+  background-color: #ffd40080;
+  border-radius: 9999px;
+  z-index: -1;
+}
+
+/* Diálogo accesible para ampliación de fotografías */
+dialog.gallery-dialog {
+  margin: auto;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 58rem);
+  max-height: 90dvh;
+  overflow: visible;
+}
+
+dialog.gallery-dialog::backdrop {
+  background: rgba(25, 51, 71, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

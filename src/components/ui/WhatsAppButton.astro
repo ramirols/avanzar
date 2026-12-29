@@ -1,0 +1,59 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { buildWhatsAppUrl } from '../../lib/whatsapp';
+
+interface Props {
+  label?: string;
+  message?: string;
+  phoneDigits?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'inline';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  label = 'Consultar por WhatsApp',
+  message,
+  phoneDigits,
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+const href = buildWhatsAppUrl(message, phoneDigits);
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary:
+    'bg-brand-blue text-white hover:bg-brand-blue-dark shadow-sm hover:shadow transition-all',
+  secondary:
+    'bg-brand-magenta text-white hover:bg-brand-magenta-text shadow-sm hover:shadow transition-all',
+  outline:
+    'border-2 border-brand-blue text-brand-blue bg-white hover:bg-pastel-blue transition-colors',
+  inline:
+    'text-brand-blue hover:text-brand-blue-dark underline-offset-4 hover:underline font-semibold px-0 py-1',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-4 py-2.5 text-sm gap-2 rounded-xl min-h-11',
+  md: 'px-5 py-3 text-sm sm:text-base gap-2.5 rounded-xl min-h-12',
+  lg: 'px-6 py-3.5 text-base gap-2.5 rounded-2xl min-h-13',
+};
+
+const baseClasses =
+  variant === 'inline'
+    ? 'inline-flex items-center gap-2 font-semibold transition-colors min-h-10'
+    : `inline-flex items-center justify-center font-semibold ${sizeClasses[size]}`;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={ariaLabel ?? `${label} (abre WhatsApp en una nueva pestaña)`}
+  class={`${baseClasses} ${variantClasses[variant]} ${className}`}
+>
+  <MessageCircle class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
+  <span>{label}</span>
+</a>
