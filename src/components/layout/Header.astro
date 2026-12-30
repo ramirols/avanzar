@@ -7,28 +7,29 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-border-warm bg-cream/95 supports-[backdrop-filter]:bg-cream/90"
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-border-neutral bg-white/95 backdrop-blur-xs transition-shadow duration-300"
 >
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
     <a
       href="#inicio"
-      class="group flex items-center gap-3 rounded-xl py-1 pr-2 transition-opacity hover:opacity-90"
+      class="group flex items-center gap-3 rounded-xl py-1 pr-2 transition-opacity duration-200 hover:opacity-90"
       aria-label={`${siteConfig.siteName} — Ir al inicio`}
     >
       <Image
         src={logoAvanzar}
         alt={`Logotipo de ${siteConfig.siteName}`}
-        width={112}
-        height={112}
+        width={104}
+        height={104}
         loading="eager"
-        class="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+        class="h-10 w-10 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11"
       />
       <div class="leading-tight">
-        <span class="block font-display text-base font-extrabold text-brand-blue sm:text-lg">
+        <span class="block font-display text-base font-extrabold text-brand-violet-dark sm:text-lg">
           {siteConfig.shortName}
         </span>
-        <span class="block text-xs font-semibold tracking-wide text-ink-muted">
-          Centro de Terapias
+        <span class="block text-xs font-medium text-ink-muted">
+          {siteConfig.subtitle}
         </span>
       </div>
     </a>
@@ -38,7 +39,9 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
         siteConfig.navigation.map((item) => (
           <a
             href={item.href}
-            class="rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-pastel-blue hover:text-brand-blue"
+            data-nav-link
+            data-section-id={item.sectionId}
+            class="rounded-full px-3.5 py-2 text-sm font-semibold text-brand-violet-dark transition-all duration-200 ease-out hover:bg-rose-light hover:text-brand-fuchsia"
           >
             {item.label}
           </a>
@@ -50,6 +53,7 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
       <div class="hidden sm:block">
         <WhatsAppButton
           label="WhatsApp"
+          variant="primary"
           size="sm"
         />
       </div>
@@ -60,7 +64,7 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         aria-label="Abrir menú de navegación"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-warm bg-white text-ink transition-colors hover:bg-pastel-blue hover:text-brand-blue lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-neutral bg-white text-brand-violet-dark transition-colors duration-200 hover:bg-rose-light hover:text-brand-fuchsia lg:hidden"
       >
         <Menu id="menu-icon-open" class="h-5 w-5" aria-hidden="true" />
         <X id="menu-icon-close" class="hidden h-5 w-5" aria-hidden="true" />
@@ -68,41 +72,58 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
     </div>
   </div>
 
-  <!-- Menú móvil accesible -->
+  <!-- Menú móvil accesible con transición suave -->
   <div
     id="mobile-menu-panel"
-    hidden
-    class="border-t border-border-warm bg-white px-4 pb-6 pt-4 shadow-lg lg:hidden"
+    data-open="false"
+    inert
+    class="mobile-drawer bg-white shadow-lg data-[open=true]:border-t data-[open=true]:border-border-neutral lg:hidden"
   >
-    <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
-      {
-        siteConfig.navigation.map((item) => (
-          <a
-            href={item.href}
-            data-mobile-nav-link
-            class="flex min-h-12 items-center rounded-xl px-4 text-base font-semibold text-ink transition-colors hover:bg-pastel-blue hover:text-brand-blue"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-    <div class="mt-4 border-t border-border-warm pt-4">
-      <WhatsAppButton
-        label="Consultar por WhatsApp"
-        size="md"
-        class="w-full"
-      />
+    <div class="mobile-drawer-inner px-4">
+      <nav aria-label="Navegación móvil" class="flex flex-col gap-1 pt-4">
+        {
+          siteConfig.navigation.map((item) => (
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              data-section-id={item.sectionId}
+              class="flex min-h-12 items-center rounded-xl px-4 text-base font-semibold text-brand-violet-dark transition-colors duration-200 hover:bg-rose-light hover:text-brand-fuchsia"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="mt-4 border-t border-border-neutral pb-6 pt-4">
+        <WhatsAppButton
+          label="Consultar por WhatsApp"
+          variant="primary"
+          size="md"
+          showArrow
+          class="w-full"
+        />
+      </div>
     </div>
   </div>
 </header>
 
 <script>
+  const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const menuPanel = document.getElementById('mobile-menu-panel');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
-  const navLinks = document.querySelectorAll('[data-mobile-nav-link]');
+  const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]');
+  const allNavLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link], [data-mobile-nav-link]');
+
+  function updateHeaderShadow() {
+    if (!header) return;
+    const scrolled = window.scrollY > 12;
+    header.classList.toggle('shadow-sm', scrolled);
+  }
+
+  updateHeaderShadow();
+  window.addEventListener('scroll', updateHeaderShadow, { passive: true });
 
   function setMenuOpen(open: boolean) {
     if (!toggleBtn || !menuPanel || !iconOpen || !iconClose) return;
@@ -111,7 +132,8 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
       'aria-label',
       open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
     );
-    menuPanel.hidden = !open;
+    menuPanel.dataset.open = String(open);
+    menuPanel.inert = !open;
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);
   }
@@ -121,7 +143,7 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
     setMenuOpen(!isExpanded);
   });
 
-  navLinks.forEach((link) => {
+  mobileLinks.forEach((link) => {
     link.addEventListener('click', () => setMenuOpen(false));
   });
 
@@ -131,4 +153,49 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
       toggleBtn.focus();
     }
   });
+
+  // Indicador de sección activa según visibilidad en viewport
+  const sectionIds = Array.from(
+    new Set(
+      Array.from(allNavLinks)
+        .map((link) => link.dataset.sectionId)
+        .filter((id): id is string => Boolean(id))
+    )
+  );
+
+  function setActiveSection(activeId: string) {
+    allNavLinks.forEach((link) => {
+      const isMatch = link.dataset.sectionId === activeId;
+      if (isMatch) {
+        link.setAttribute('aria-current', 'location');
+        link.classList.add('bg-rose-light', 'text-brand-fuchsia');
+        link.classList.remove('text-brand-violet-dark');
+      } else {
+        link.removeAttribute('aria-current');
+        link.classList.remove('bg-rose-light', 'text-brand-fuchsia');
+        link.classList.add('text-brand-violet-dark');
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const sectionElements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible?.target?.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: '-28% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
+    );
+
+    sectionElements.forEach((section) => navObserver.observe(section));
+  }
 </script>

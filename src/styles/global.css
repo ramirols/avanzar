@@ -6,26 +6,26 @@
   --font-display: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
   --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand-blue: #0752a5;
-  --color-brand-blue-dark: #053e7e;
-  --color-brand-magenta: #e90066;
-  --color-brand-magenta-text: #c20055;
+  /* Paleta aprobada: 05 — Conexión humana */
+  --color-brand-fuchsia: #a71160;
+  --color-brand-fuchsia-dark: #89104d;
+  --color-brand-violet-dark: #382a48;
+  --color-rose-light: #fce8f0;
+  --color-rose-soft: #fdf2f6;
+  --color-rose-pastel: #f9cadb;
   --color-brand-yellow: #ffd400;
-  --color-brand-teal: #00aea5;
-  --color-brand-teal-text: #007a74;
-  --color-brand-violet: #70158f;
+  --color-brand-teal: #087d78;
+  --color-teal-pastel: #e8f7f3;
+  --color-violet-pastel: #f2eaf9;
+  --color-violet-accent: #5e3485;
+  --color-amber-cream: #fff6d9;
+  --color-amber-accent: #7a5600;
+  --color-whatsapp-green: #147a3f;
+  --color-whatsapp-green-dark: #0f6132;
 
-  --color-cream: #fffbf5;
-  --color-cream-soft: #f7f1e7;
-  --color-ink: #193347;
-  --color-ink-muted: #52616b;
-  --color-border-warm: #e6dfd3;
-
-  --color-pastel-blue: #eef5fc;
-  --color-pastel-teal: #ebf9f8;
-  --color-pastel-magenta: #fdf0f6;
-  --color-pastel-yellow: #fff8db;
-  --color-pastel-violet: #f6effa;
+  --color-ink: #382a48;
+  --color-ink-muted: #53616b;
+  --color-border-neutral: #e5e1e8;
 }
 
 @layer base {
@@ -35,7 +35,7 @@
     overflow-x: clip;
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: var(--color-cream);
+    background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -51,61 +51,188 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--color-ink);
+    color: var(--color-brand-violet-dark);
     letter-spacing: -0.015em;
-    line-height: 1.18;
+    line-height: 1.16;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-brand-blue);
+    outline: 3px solid var(--color-brand-fuchsia);
     outline-offset: 3px;
     border-radius: 0.375rem;
   }
 
   ::selection {
-    background-color: #ffd40055;
-    color: var(--color-ink);
+    background-color: #f9cadb;
+    color: var(--color-brand-violet-dark);
   }
 }
 
-/* Trazo editorial sutil bajo palabras clave */
-.editorial-underline {
-  position: relative;
-  display: inline-block;
-  z-index: 1;
+/* Coreografía de entrada en Hero al cargar */
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.editorial-underline::after {
-  content: "";
-  position: absolute;
-  left: -0.06em;
-  right: -0.06em;
-  bottom: 0.06em;
-  height: 0.34em;
-  background-color: #ffd40080;
-  border-radius: 9999px;
-  z-index: -1;
+@keyframes heroPhotoIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-/* Diálogo accesible para ampliación de fotografías */
-dialog.gallery-dialog {
-  margin: auto;
-  border: none;
-  padding: 0;
-  background: transparent;
-  max-width: min(92vw, 58rem);
-  max-height: 90dvh;
-  overflow: visible;
+@keyframes circlePopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-dialog.gallery-dialog::backdrop {
-  background: rgba(25, 51, 71, 0.78);
-  backdrop-filter: blur(4px);
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-eyebrow-in {
+  animation: heroTextIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.hero-line-1 {
+  animation: heroTextIn 560ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.hero-line-2 {
+  animation: heroTextIn 560ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both;
+}
+
+.hero-line-3 {
+  animation: heroTextIn 560ms cubic-bezier(0.16, 1, 0.3, 1) 270ms both;
+}
+
+.hero-copy-in {
+  animation: heroTextIn 560ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.hero-actions-in {
+  animation: heroTextIn 560ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.hero-photo-in {
+  animation: heroPhotoIn 650ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.hero-circle-pop {
+  animation:
+    circlePopIn 560ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both,
+    gentleFloat 8s ease-in-out 900ms infinite;
+}
+
+.ambient-circle {
+  animation: gentleFloat 9s ease-in-out 400ms infinite;
+}
+
+/* Scroll reveal progresivo: visible por defecto si JS no está activo */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+html.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+html.reveal-ready [data-reveal="scale"]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px) scale(0.975);
+}
+
+html.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: auto;
+}
+
+/* Escalonado fluido entre tarjetas hermanas */
+html.reveal-ready [data-reveal-delay="1"] {
+  transition-delay: 80ms;
+}
+
+html.reveal-ready [data-reveal-delay="2"] {
+  transition-delay: 150ms;
+}
+
+html.reveal-ready [data-reveal-delay="3"] {
+  transition-delay: 220ms;
+}
+
+html.reveal-ready [data-reveal-delay="4"] {
+  transition-delay: 290ms;
+}
+
+/* Transición fluida para el menú móvil */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.mobile-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.mobile-drawer-inner {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-eyebrow-in,
+  .hero-line-1,
+  .hero-line-2,
+  .hero-line-3,
+  .hero-copy-in,
+  .hero-actions-in,
+  .hero-photo-in,
+  .hero-circle-pop,
+  .ambient-circle {
+    animation: none !important;
+  }
+
+  html.reveal-ready [data-reveal]:not(.is-visible),
+  html.reveal-ready [data-reveal="scale"]:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,

@@ -1,13 +1,23 @@
 ---
-import { MessageCircle } from '@lucide/astro';
+import { ArrowRight, MessageCircle } from '@lucide/astro';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 
 interface Props {
   label?: string;
   message?: string;
   phoneDigits?: string;
-  variant?: 'primary' | 'secondary' | 'outline' | 'inline';
+  variant?:
+    | 'primary'
+    | 'white'
+    | 'card-teal'
+    | 'card-fuchsia'
+    | 'card-violet'
+    | 'card-amber'
+    | 'inline'
+    | 'floating';
   size?: 'sm' | 'md' | 'lg';
+  showIcon?: boolean;
+  showArrow?: boolean;
   class?: string;
   ariaLabel?: string;
 }
@@ -18,6 +28,8 @@ const {
   phoneDigits,
   variant = 'primary',
   size = 'md',
+  showIcon = false,
+  showArrow = false,
   class: className = '',
   ariaLabel,
 } = Astro.props;
@@ -26,25 +38,35 @@ const href = buildWhatsAppUrl(message, phoneDigits);
 
 const variantClasses: Record<NonNullable<Props['variant']>, string> = {
   primary:
-    'bg-brand-blue text-white hover:bg-brand-blue-dark shadow-sm hover:shadow transition-all',
-  secondary:
-    'bg-brand-magenta text-white hover:bg-brand-magenta-text shadow-sm hover:shadow transition-all',
-  outline:
-    'border-2 border-brand-blue text-brand-blue bg-white hover:bg-pastel-blue transition-colors',
+    'bg-brand-fuchsia text-white hover:bg-brand-fuchsia-dark shadow-sm hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]',
+  white:
+    'bg-white text-brand-fuchsia hover:bg-rose-light shadow-sm hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]',
+  'card-teal':
+    'bg-white text-brand-teal border border-brand-teal/15 hover:bg-brand-teal hover:text-white hover:-translate-y-0.5 active:translate-y-0',
+  'card-fuchsia':
+    'bg-white text-brand-fuchsia border border-brand-fuchsia/15 hover:bg-brand-fuchsia hover:text-white hover:-translate-y-0.5 active:translate-y-0',
+  'card-violet':
+    'bg-white text-violet-accent border border-violet-accent/15 hover:bg-violet-accent hover:text-white hover:-translate-y-0.5 active:translate-y-0',
+  'card-amber':
+    'bg-white text-amber-accent border border-amber-accent/20 hover:bg-amber-accent hover:text-white hover:-translate-y-0.5 active:translate-y-0',
   inline:
-    'text-brand-blue hover:text-brand-blue-dark underline-offset-4 hover:underline font-semibold px-0 py-1',
+    'text-brand-fuchsia hover:text-brand-fuchsia-dark font-bold px-0 py-1 underline-offset-4 hover:underline',
+  floating:
+    'bg-whatsapp-green text-white hover:bg-whatsapp-green-dark shadow-lg border border-white/25 rounded-full hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:scale-[0.97]',
 };
 
 const sizeClasses: Record<NonNullable<Props['size']>, string> = {
-  sm: 'px-4 py-2.5 text-sm gap-2 rounded-xl min-h-11',
-  md: 'px-5 py-3 text-sm sm:text-base gap-2.5 rounded-xl min-h-12',
-  lg: 'px-6 py-3.5 text-base gap-2.5 rounded-2xl min-h-13',
+  sm: 'px-4 py-2 text-xs sm:text-sm gap-2 rounded-full min-h-10',
+  md: 'px-5 py-2.5 text-sm gap-2 rounded-full min-h-11',
+  lg: 'px-6 py-3.5 text-sm sm:text-base gap-2.5 rounded-full min-h-12',
 };
 
 const baseClasses =
   variant === 'inline'
-    ? 'inline-flex items-center gap-2 font-semibold transition-colors min-h-10'
-    : `inline-flex items-center justify-center font-semibold ${sizeClasses[size]}`;
+    ? 'group inline-flex items-center gap-2 font-bold transition-colors duration-200 min-h-10'
+    : variant === 'floating'
+      ? 'group inline-flex h-12 sm:h-13 items-center justify-center gap-2 px-4 sm:px-5 text-sm font-bold transition-all duration-200 ease-out'
+      : `group inline-flex items-center justify-center font-bold transition-all duration-200 ease-out ${sizeClasses[size]}`;
 ---
 
 <a
@@ -54,6 +76,21 @@ const baseClasses =
   aria-label={ariaLabel ?? `${label} (abre WhatsApp en una nueva pestaña)`}
   class={`${baseClasses} ${variantClasses[variant]} ${className}`}
 >
-  <MessageCircle class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
+  {
+    showIcon && (
+      <MessageCircle
+        class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5"
+        aria-hidden="true"
+      />
+    )
+  }
   <span>{label}</span>
+  {
+    showArrow && (
+      <ArrowRight
+        class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
+        aria-hidden="true"
+      />
+    )
+  }
 </a>

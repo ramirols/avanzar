@@ -1,5 +1,5 @@
 ---
-import { Clock, ExternalLink, MapPin, Phone } from '@lucide/astro';
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from '@lucide/astro';
 import { siteConfig } from '../../config/site';
 import { buildTelUrl, buildWhatsAppUrl } from '../../lib/whatsapp';
 import WhatsAppButton from '../ui/WhatsAppButton.astro';
@@ -7,145 +7,124 @@ import WhatsAppButton from '../ui/WhatsAppButton.astro';
 const publishedSocials = siteConfig.socials.filter((social) => social.published && social.url);
 ---
 
-<section id="contacto" class="border-t border-border-warm bg-cream py-16 sm:py-20 lg:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-      <div class="lg:col-span-6">
-        <p class="text-xs font-bold uppercase tracking-widest text-brand-blue sm:text-sm">
-          Contacto
-        </p>
-        <h2 class="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
-          Demos juntos el siguiente paso
-        </h2>
-        <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-          Escríbenos directamente por WhatsApp o llámanos para consultar por nuestras terapias, resolver dudas iniciales o coordinar una cita en nuestra sede de {siteConfig.contact.address.district}.
-        </p>
-
-        <div class="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
-          <WhatsAppButton
-            label="Escríbenos por WhatsApp"
-            message={siteConfig.contact.defaultWhatsappMessage}
-            variant="primary"
-            size="lg"
-            class="w-full sm:w-auto"
-          />
-        </div>
-
-        <div class="mt-8 border-t border-border-warm pt-6">
-          <p class="text-xs font-bold uppercase tracking-wider text-ink-muted">
-            Teléfonos y WhatsApp
+<section id="contacto" class="bg-white py-14 sm:py-20">
+  <div class="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+    <div
+      data-reveal="scale"
+      class="rounded-[2rem] bg-brand-fuchsia p-7 text-white shadow-md sm:p-10 lg:p-12"
+    >
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <!-- Columna izquierda: llamada principal a WhatsApp -->
+        <div class="min-w-0 lg:col-span-6">
+          <h2 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold text-white">
+            {siteConfig.contactSection.heading}
+          </h2>
+          <p class="mt-3 max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
+            {siteConfig.contactSection.description}
           </p>
-          <div class="mt-3 flex flex-wrap gap-3">
-            {
-              siteConfig.contact.phones.map((phone) => (
-                <div class="flex items-center gap-2 rounded-2xl border border-border-warm bg-white px-4 py-2.5">
-                  <Phone class="h-4 w-4 text-brand-blue" aria-hidden="true" />
-                  <a
-                    href={buildTelUrl(phone.tel)}
-                    class="font-display text-base font-bold text-ink hover:text-brand-blue"
-                  >
-                    {phone.display}
-                  </a>
-                  {phone.hasWhatsapp && (
-                    <a
-                      href={buildWhatsAppUrl(
-                        siteConfig.contact.defaultWhatsappMessage,
-                        phone.tel.replace(/\D/g, '')
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="ml-1 rounded-lg bg-pastel-teal px-2.5 py-1 text-xs font-bold text-brand-teal-text transition-colors hover:bg-brand-teal hover:text-white"
-                      aria-label={`Escribir por WhatsApp al ${phone.display}`}
-                    >
-                      WhatsApp
-                    </a>
-                  )}
-                </div>
-              ))
-            }
+
+          <div class="mt-7">
+            <WhatsAppButton
+              label={siteConfig.contactSection.ctaLabel}
+              message={siteConfig.contact.defaultWhatsappMessage}
+              variant="white"
+              size="lg"
+              showArrow
+              class="w-full sm:w-auto"
+            />
           </div>
         </div>
-      </div>
 
-      <div class="lg:col-span-6">
-        <div class="rounded-[2rem] border border-border-warm bg-white p-6 shadow-sm sm:p-8">
-          <h3 class="font-display text-xl font-extrabold text-ink">
-            Información de nuestra sede
+        <!-- Columna derecha: datos institucionales validados -->
+        <div class="min-w-0 border-t border-white/25 pt-7 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <h3 class="font-display text-xl font-extrabold text-white">
+            {siteConfig.siteName}
           </h3>
 
-          <dl class="mt-6 space-y-6">
-            <div class="flex items-start gap-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-pastel-blue text-brand-blue">
-                <MapPin class="h-5 w-5" aria-hidden="true" />
-              </span>
+          <dl class="mt-4 space-y-3.5 text-sm text-white/90 sm:text-base">
+            <div class="flex items-start gap-3">
+              <MapPin class="mt-1 h-4 w-4 shrink-0 text-rose-pastel" aria-hidden="true" />
               <div>
-                <dt class="text-xs font-bold uppercase tracking-wider text-ink-muted">
-                  Dirección
-                </dt>
-                <dd class="mt-1 text-base font-semibold text-ink">
+                <dt class="sr-only">Dirección</dt>
+                <dd class="font-semibold text-white">
                   {siteConfig.contact.address.street}, {siteConfig.contact.address.urbanization}
                 </dd>
-                <dd class="text-sm text-ink-muted">
-                  {siteConfig.contact.address.district}, {siteConfig.contact.address.city}, {siteConfig.contact.address.country}
-                </dd>
-                <dd class="mt-1 text-sm text-ink-muted">
-                  Referencia: {siteConfig.contact.address.reference}.
-                </dd>
-                <dd class="mt-1 text-xs font-medium text-ink-muted">
-                  Acceso: {siteConfig.contact.address.additionalEntrance}
+                <dd class="text-sm text-white/85">
+                  {siteConfig.contact.address.district}, {siteConfig.contact.address.city}, {siteConfig.contact.address.country} · {siteConfig.contact.address.reference}
                 </dd>
               </div>
             </div>
 
-            <div class="flex items-start gap-4 border-t border-border-warm pt-5">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-pastel-teal text-brand-teal-text">
-                <Clock class="h-5 w-5" aria-hidden="true" />
-              </span>
+            <div class="flex items-start gap-3">
+              <Clock class="mt-1 h-4 w-4 shrink-0 text-rose-pastel" aria-hidden="true" />
               <div>
-                <dt class="text-xs font-bold uppercase tracking-wider text-ink-muted">
-                  Horario de atención
-                </dt>
-                <dd class="mt-1 text-base font-semibold text-ink">
+                <dt class="sr-only">Horario</dt>
+                <dd class="text-sm text-white/90 sm:text-base">
                   {siteConfig.contact.schedule.summary}
                 </dd>
               </div>
             </div>
 
-            {
-              publishedSocials.length > 0 && (
-                <div class="border-t border-border-warm pt-5">
-                  <dt class="text-xs font-bold uppercase tracking-wider text-ink-muted">
-                    Redes sociales
-                  </dt>
-                  <dd class="mt-2.5 flex flex-wrap gap-2.5">
-                    {publishedSocials.map((social) => (
+            <div class="flex items-start gap-3">
+              <Phone class="mt-1 h-4 w-4 shrink-0 text-rose-pastel" aria-hidden="true" />
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <dt class="sr-only">Teléfonos</dt>
+                {
+                  siteConfig.contact.phones.map((phone) => (
+                    <dd class="inline-flex items-center gap-2">
                       <a
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border-warm bg-cream px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                        href={buildTelUrl(phone.tel)}
+                        class="font-bold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:text-rose-pastel hover:decoration-rose-pastel"
                       >
-                        <span>{social.label}</span>
-                        <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                        {phone.display}
                       </a>
-                    ))}
-                  </dd>
-                </div>
-              )
-            }
+                      {phone.hasWhatsapp && (
+                        <a
+                          href={buildWhatsAppUrl(
+                            siteConfig.contact.defaultWhatsappMessage,
+                            phone.tel.replace(/\D/g, '')
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Contactar por WhatsApp al ${phone.display}`}
+                          class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white transition-colors hover:bg-white hover:text-brand-fuchsia"
+                        >
+                          <MessageCircle class="h-3 w-3" aria-hidden="true" />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                    </dd>
+                  ))
+                }
+              </div>
+            </div>
           </dl>
 
-          <div class="mt-7 border-t border-border-warm pt-6">
+          <div class="mt-5 flex flex-wrap items-center gap-3">
             <a
               href={siteConfig.contact.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-ink/15 bg-cream px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:bg-pastel-blue hover:text-brand-blue sm:w-auto sm:text-base"
+              class="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-brand-fuchsia sm:text-sm"
             >
               <MapPin class="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Ver ubicación en Google Maps</span>
-              <ExternalLink class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ExternalLink class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
+
+            {
+              publishedSocials.map((social) => (
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/35 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-brand-fuchsia sm:text-sm"
+                >
+                  <span>{social.label}</span>
+                  <ExternalLink class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              ))
+            }
           </div>
         </div>
       </div>

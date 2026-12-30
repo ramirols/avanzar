@@ -23,7 +23,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: siteConfig.siteName,
-  description: siteConfig.heroDescription,
+  description: siteConfig.institutionalDescription,
   url: canonicalUrl,
   image: ogImageUrl,
   telephone: siteConfig.contact.phones[0]?.tel,
@@ -55,7 +55,7 @@ const structuredData = {
     />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0752A5" />
+    <meta name="theme-color" content="#A71160" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -76,14 +76,60 @@ const structuredData = {
     <meta name="twitter:image" content={ogImageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reveal-ready');
+      }
+    </script>
   </head>
-  <body class="bg-cream text-ink antialiased selection:bg-brand-yellow/40">
+  <body class="bg-white text-brand-violet-dark antialiased selection:bg-rose-pastel">
     <a
       href="#contenido-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-brand-blue focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-brand-fuchsia focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
     >
       Ir al contenido principal
     </a>
     <slot />
+
+    <script>
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      function revealVisibleOrAbove() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        for (const el of revealEls) {
+          if (el.classList.contains('is-visible')) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh - 24) {
+            el.classList.add('is-visible');
+          }
+        }
+      }
+
+      if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -48px 0px' }
+        );
+
+        for (const el of revealEls) {
+          observer.observe(el);
+        }
+
+        // Mostrar elementos que ya estén visibles o por encima del scroll inicial (ej. al entrar por ancla)
+        requestAnimationFrame(revealVisibleOrAbove);
+        window.addEventListener('hashchange', () => window.setTimeout(revealVisibleOrAbove, 120));
+      } else {
+        for (const el of revealEls) {
+          el.classList.add('is-visible');
+        }
+      }
+    </script>
   </body>
 </html>

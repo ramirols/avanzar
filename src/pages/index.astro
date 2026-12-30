@@ -1,18 +1,15 @@
 ---
-import { MessageCircle } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/sections/Hero.astro';
-import About from '../components/sections/About.astro';
 import Services from '../components/sections/Services.astro';
 import Workshops from '../components/sections/Workshops.astro';
-import Gallery from '../components/sections/Gallery.astro';
+import About from '../components/sections/About.astro';
+import HowToStart from '../components/sections/HowToStart.astro';
 import Contact from '../components/sections/Contact.astro';
+import WhatsAppButton from '../components/ui/WhatsAppButton.astro';
 import { siteConfig } from '../config/site';
-import { buildWhatsAppUrl } from '../lib/whatsapp';
-
-const floatingWhatsappUrl = buildWhatsAppUrl(siteConfig.contact.defaultWhatsappMessage);
 ---
 
 <BaseLayout>
@@ -20,24 +17,23 @@ const floatingWhatsappUrl = buildWhatsAppUrl(siteConfig.contact.defaultWhatsappM
 
   <main id="contenido-principal">
     <Hero />
-    <About />
     <Services />
     <Workshops />
-    <Gallery />
+    <About />
+    <HowToStart />
     <Contact />
   </main>
 
   <Footer />
 
-  <!-- Acceso rápido flotante y discreto a WhatsApp -->
-  <a
-    href={floatingWhatsappUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Consultar por WhatsApp con el Centro de Terapias Avanzar"
-    class="fixed bottom-4 right-4 z-30 inline-flex h-13 items-center gap-2 rounded-full border border-white/30 bg-brand-blue px-4 text-sm font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-brand-blue-dark sm:bottom-6 sm:right-6 sm:px-5"
-  >
-    <MessageCircle class="h-5 w-5 shrink-0" aria-hidden="true" />
-    <span class="hidden sm:inline">WhatsApp</span>
-  </a>
+  <!-- Acceso rápido flotante a WhatsApp reutilizando WhatsAppButton -->
+  <div class="fixed bottom-4 right-4 z-30 sm:bottom-6 sm:right-6">
+    <WhatsAppButton
+      label="WhatsApp"
+      message={siteConfig.contact.defaultWhatsappMessage}
+      variant="floating"
+      showIcon
+      ariaLabel="Consultar por WhatsApp con el Centro de Terapias Avanzar"
+    />
+  </div>
 </BaseLayout>

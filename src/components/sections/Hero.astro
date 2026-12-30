@@ -1,115 +1,91 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowDownRight, CalendarClock, MapPin } from '@lucide/astro';
+import { ArrowDown } from '@lucide/astro';
 import dinamicaHeroImg from '../../assets/images/dinamica-grupal-detalle.webp';
-import materialesHeroImg from '../../assets/images/materiales-sensoriales.webp';
 import { siteConfig } from '../../config/site';
 import WhatsAppButton from '../ui/WhatsAppButton.astro';
+
+const titleLineClasses = ['hero-line-1', 'hero-line-2', 'hero-line-3'] as const;
 ---
 
-<section id="inicio" class="relative overflow-hidden bg-cream pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
-  <!-- Forma orgánica sutil inspirada en la identidad del logotipo -->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-yellow/18 blur-2xl sm:h-[26rem] sm:w-[26rem]"
-  ></div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -left-20 bottom-6 h-60 w-60 rounded-full bg-brand-teal/10 blur-2xl"
-  ></div>
-
-  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+<section
+  id="inicio"
+  class="relative overflow-hidden bg-rose-light py-12 sm:py-16 lg:py-20"
+>
+  <div class="relative z-10 mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Mensaje y acciones primero en móvil -->
-      <div class="lg:col-span-7">
-        <p class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-brand-blue sm:text-sm">
-          <span class="inline-block h-2.5 w-2.5 rounded-full bg-brand-yellow ring-4 ring-brand-yellow/30" aria-hidden="true"></span>
-          <span>{siteConfig.siteName} · {siteConfig.contact.address.district}, {siteConfig.contact.address.city}</span>
+      <!-- Fotografía principal en contenedor blanco a la izquierda en escritorio -->
+      <div class="order-2 min-w-0 lg:order-1 lg:col-span-6">
+        <div class="hero-photo-in relative mx-auto max-w-lg lg:max-w-none">
+          <!-- Círculo amarillo corporativo cerca de la imagen -->
+          <div
+            aria-hidden="true"
+            class="hero-circle-pop pointer-events-none absolute -right-3 -top-4 z-10 h-14 w-14 rounded-full bg-brand-yellow sm:-right-5 sm:-top-5 sm:h-20 sm:w-20"
+          ></div>
+
+          <div class="overflow-hidden rounded-[2rem] bg-white p-3 shadow-sm sm:p-4">
+            <div class="overflow-hidden rounded-[1.5rem]">
+              <Image
+                src={dinamicaHeroImg}
+                alt="Dinámica grupal sobre césped en el Centro de Terapias Avanzar"
+                widths={[480, 720, 960]}
+                sizes="(max-width: 1024px) 92vw, 46vw"
+                loading="eager"
+                fetchpriority="high"
+                class="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.025]"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenido textual a la derecha en escritorio (primero en móvil) -->
+      <div class="order-1 min-w-0 lg:order-2 lg:col-span-6 lg:pl-4">
+        <p class="hero-eyebrow-in text-xs font-extrabold uppercase tracking-[0.14em] text-brand-fuchsia sm:text-sm">
+          {siteConfig.heroEyebrow}
         </p>
 
-        <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]">
-          Cada pequeño paso es un <span class="editorial-underline text-brand-blue">gran avance</span>.
+        <h1 class="mt-3 font-display text-[clamp(2.35rem,4.6vw,3.75rem)] font-extrabold leading-[1.06] text-brand-violet-dark">
+          {
+            siteConfig.heroTitleLines.map((line, index) => (
+              <span class={`block ${titleLineClasses[index] ?? 'hero-line-3'}`}>
+                {line}
+              </span>
+            ))
+          }
         </h1>
 
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+        <p class="hero-copy-in mt-5 max-w-md text-base leading-relaxed text-ink-muted sm:text-lg">
           {siteConfig.heroDescription}
         </p>
 
-        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div class="hero-actions-in mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
           <WhatsAppButton
             label="Consultar por WhatsApp"
+            variant="primary"
             size="lg"
+            showArrow
             class="w-full sm:w-auto"
           />
 
           <a
             href="#terapias"
-            class="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl border-2 border-ink/20 bg-white px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:border-brand-blue hover:bg-pastel-blue hover:text-brand-blue sm:w-auto"
+            class="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold text-brand-violet-dark transition-colors duration-200 hover:text-brand-fuchsia sm:justify-start sm:text-base"
           >
-            <span>Conoce nuestras terapias</span>
-            <ArrowDownRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Ver servicios</span>
+            <ArrowDown
+              class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-y-1"
+              aria-hidden="true"
+            />
           </a>
-        </div>
-
-        <dl class="mt-9 grid gap-4 border-t border-border-warm pt-6 sm:grid-cols-2">
-          <div class="flex items-start gap-3">
-            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pastel-blue text-brand-blue">
-              <MapPin class="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <dt class="text-xs font-bold uppercase tracking-wider text-ink-muted">Sede en Lima</dt>
-              <dd class="mt-0.5 text-sm font-semibold text-ink">
-                {siteConfig.contact.address.street}, {siteConfig.contact.address.urbanization}
-              </dd>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pastel-teal text-brand-teal-text">
-              <CalendarClock class="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <dt class="text-xs font-bold uppercase tracking-wider text-ink-muted">Horario de atención</dt>
-              <dd class="mt-0.5 text-sm font-semibold text-ink">
-                {siteConfig.contact.schedule.summary}
-              </dd>
-            </div>
-          </div>
-        </dl>
-      </div>
-
-      <!-- Composición fotográfica editorial -->
-      <div class="lg:col-span-5">
-        <div class="relative mx-auto max-w-md lg:max-w-none">
-          <!-- Marco principal orgánico -->
-          <div class="relative overflow-hidden rounded-[2rem] border border-border-warm bg-white p-2.5 shadow-sm">
-            <Image
-              src={dinamicaHeroImg}
-              alt="Participantes formando un círculo de apoyo durante una dinámica guiada en el Centro de Terapias Avanzar"
-              widths={[480, 720, 960]}
-              sizes="(max-width: 1024px) 92vw, 42vw"
-              loading="eager"
-              fetchpriority="high"
-              class="aspect-[5/4] w-full rounded-[1.5rem] object-cover"
-            />
-          </div>
-
-          <!-- Detalle complementario asimétrico de materiales -->
-          <div class="mt-4 flex items-center gap-4 rounded-2xl border border-border-warm bg-white p-3 shadow-sm sm:absolute sm:-bottom-7 sm:-left-7 sm:mt-0 sm:max-w-[16.5rem]">
-            <Image
-              src={materialesHeroImg}
-              alt="Materiales sensoriales y lúdicos del espacio terapéutico"
-              widths={[200, 320]}
-              sizes="120px"
-              loading="eager"
-              class="h-16 w-20 shrink-0 rounded-xl object-cover"
-            />
-            <p class="text-xs font-semibold leading-snug text-ink">
-              Acompañamiento cercano para niños, adolescentes, adultos y familias.
-            </p>
-          </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Círculo rosa suave decorativo en el extremo inferior -->
+  <div
+    aria-hidden="true"
+    class="ambient-circle pointer-events-none absolute bottom-3 right-4 z-0 h-14 w-14 rounded-full bg-rose-pastel opacity-85 sm:bottom-5 sm:right-6 sm:h-18 sm:w-18"
+  ></div>
 </section>
